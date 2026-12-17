@@ -51,5 +51,3 @@ class Buku:
             "tahun_terbit": self.__tahun_terbit,
             "stok": self.__stok,
         }
-
-
