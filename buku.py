@@ -34,3 +34,10 @@ class Buku:
             self.__stok -= jumlah
             return True
         return False
+
+def perbarui_detail(self, judul, penulis, penerbit, tahun_terbit, stok):
+        self.__judul = judul
+        self.__penulis = penulis
+        self.__penerbit = penerbit
+        self.__tahun_terbit = int(tahun_terbit)
+        self.__stok = int(stok)
