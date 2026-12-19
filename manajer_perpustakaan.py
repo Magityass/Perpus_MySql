@@ -25,3 +25,31 @@ def __muat_petugas_awal(self):
         if petugas is not None and petugas.cek_password(password):
             return petugas
         return None
+ def tambah_buku(self, buku):
+        kode = buku.get_kode_buku()
+        if kode in self.__daftar_buku:
+            return False
+        self.__daftar_buku[kode] = buku
+
+        if hasattr(self.__penyimpanan_buku, "tambah_buku_db"):
+            self.__penyimpanan_buku.tambah_buku_db(buku)
+        else:
+            self.__penyimpanan_buku.simpan_semua(self.__daftar_buku)
+        return True
+
+    def cari_buku(self, kode_buku):
+        return self.__daftar_buku.get(kode_buku.strip().upper())
+
+    def perbarui_buku(self, kode_buku, judul, penulis, penerbit, tahun, stok):
+        kode = kode_buku.strip().upper()
+        buku = self.__daftar_buku.get(kode)
+        if buku is None:
+            return False
+
+        buku.perbarui_detail(judul, penulis, penerbit, tahun, stok)
+
+        if hasattr(self.__penyimpanan_buku, "perbarui_buku_db"):
+            self.__penyimpanan_buku.perbarui_buku_db(buku)
+        else:
+            self.__penyimpanan_buku.simpan_semua(self.__daftar_buku)
+        return True
