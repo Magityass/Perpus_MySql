@@ -53,3 +53,18 @@ def __muat_petugas_awal(self):
         else:
             self.__penyimpanan_buku.simpan_semua(self.__daftar_buku)
         return True
+ def hapus_buku(self, kode_buku):
+        kode = kode_buku.strip().upper()
+        if kode not in self.__daftar_buku:
+            return False
+
+        del self.__daftar_buku[kode]
+
+        if hasattr(self.__penyimpanan_buku, "hapus_buku_db"):
+            self.__penyimpanan_buku.hapus_buku_db(kode)
+        else:
+            self.__penyimpanan_buku.simpan_semua(self.__daftar_buku)
+        return True
+
+    def get_semua_buku(self):
+        return list(self.__daftar_buku.values())
