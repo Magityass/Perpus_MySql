@@ -9,3 +9,6 @@ CREATE TABLE IF NOT EXISTS petugas (
     PRIMARY KEY (id_petugas),
     UNIQUE KEY uq_petugas_username (username)
 );
+
+INSERT IGNORE INTO petugas (id_petugas, nama, username, password) VALUES
+('PTG001', 'Admin Perpus', 'admin', 'admin123');
