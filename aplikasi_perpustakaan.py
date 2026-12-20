@@ -59,3 +59,29 @@ class AplikasiPerpustakaan:
         print("5. Hapus Data Buku")
         print("6. Keluar")
 
+    def __cetak_tabel(self, daftar):
+        garis = "-" * 102
+        print(garis)
+        print(
+            f"| {'No':<3} | {'Kode':<10} | {'Judul':<28} | "
+            f"{'Penulis':<20} | {'Penerbit':<18} | {'Tahun':<5} | {'Stok':<4} |"
+        )
+        print(garis)
+
+        for i, b in enumerate(daftar, start=1):
+            print(
+                f"| {i:<3} | {str(b.get_kode_buku()):<10} | "
+                f"{str(b.get_judul())[:28]:<28} | {str(b.get_penulis())[:20]:<20} | "
+                f"{str(b.get_penerbit())[:18]:<18} | {str(b.get_tahun_terbit()):>5} | "
+                f"{str(b.get_stok()):>4} |"
+            )
+
+        print(garis)
+
+    def __tampilkan_daftar_jika_ada(self):
+        daftar = self.__manajer.get_semua_buku()
+        if not daftar:
+            print("Belum ada data buku tersimpan.")
+            return False
+        self.__cetak_tabel(daftar)
+        return True
