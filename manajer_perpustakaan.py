@@ -58,16 +58,19 @@
 def cari_buku(self, kode_buku):
         return self.__daftar_buku.get(kode_buku.strip().upper())
 
- def perbarui_buku(self, kode_buku, judul, penulis, penerbit, tahun, stok):
+    def perbarui_buku(
+        self, kode_buku, judul, penulis, penerbit, tahun, stok, id_petugas=None
+    ):
         kode = kode_buku.strip().upper()
         buku = self.__daftar_buku.get(kode)
         if buku is None:
             return False
 
         buku.perbarui_detail(judul, penulis, penerbit, tahun, stok)
+        id_aktif = self.__ambil_id_petugas(id_petugas)
 
         if hasattr(self.__penyimpanan_buku, "perbarui_buku_db"):
-            self.__penyimpanan_buku.perbarui_buku_db(buku)
+            self.__penyimpanan_buku.perbarui_buku_db(buku, id_petugas=id_aktif)
         else:
             self.__penyimpanan_buku.simpan_semua(self.__daftar_buku)
         return True
