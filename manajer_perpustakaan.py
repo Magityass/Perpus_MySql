@@ -28,6 +28,20 @@
             self.__petugas_aktif = petugas
             return petugas
         return None
+    def get_petugas_aktif(self):
+        return self.__petugas_aktif
+
+    def set_petugas_aktif(self, petugas):
+        self.__petugas_aktif = petugas
+
+    def __ambil_id_petugas(self, id_petugas=None):
+        if id_petugas is not None:
+            return id_petugas
+        if self.__petugas_aktif is None:
+            return None
+        if hasattr(self.__petugas_aktif, "get_id_petugas"):
+            return self.__petugas_aktif.get_id_petugas()
+        return getattr(self.__petugas_aktif, "id_petugas", None)
  def tambah_buku(self, buku):
         kode = buku.get_kode_buku()
         if kode in self.__daftar_buku:
