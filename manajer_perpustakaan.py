@@ -1,4 +1,4 @@
-   def __init__(self, penyimpanan_buku, penyimpanan_petugas=None):
+def __init__(self, penyimpanan_buku, penyimpanan_petugas=None):
         self.__penyimpanan_buku = penyimpanan_buku
         self.__penyimpanan_petugas = (
             penyimpanan_petugas if penyimpanan_petugas is not None else penyimpanan_buku
@@ -37,10 +37,10 @@ def __muat_petugas_awal(self):
             self.__penyimpanan_buku.simpan_semua(self.__daftar_buku)
         return True
 
-    def cari_buku(self, kode_buku):
+ def cari_buku(self, kode_buku):
         return self.__daftar_buku.get(kode_buku.strip().upper())
 
-    def perbarui_buku(self, kode_buku, judul, penulis, penerbit, tahun, stok):
+ def perbarui_buku(self, kode_buku, judul, penulis, penerbit, tahun, stok):
         kode = kode_buku.strip().upper()
         buku = self.__daftar_buku.get(kode)
         if buku is None:
@@ -66,5 +66,5 @@ def __muat_petugas_awal(self):
             self.__penyimpanan_buku.simpan_semua(self.__daftar_buku)
         return True
 
-    def get_semua_buku(self):
+def get_semua_buku(self):
         return list(self.__daftar_buku.values())
