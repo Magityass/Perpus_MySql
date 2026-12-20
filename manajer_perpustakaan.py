@@ -42,19 +42,20 @@
         if hasattr(self.__petugas_aktif, "get_id_petugas"):
             return self.__petugas_aktif.get_id_petugas()
         return getattr(self.__petugas_aktif, "id_petugas", None)
- def tambah_buku(self, buku):
+    def tambah_buku(self, buku, id_petugas=None):
         kode = buku.get_kode_buku()
         if kode in self.__daftar_buku:
             return False
         self.__daftar_buku[kode] = buku
+        id_aktif = self.__ambil_id_petugas(id_petugas)
 
         if hasattr(self.__penyimpanan_buku, "tambah_buku_db"):
-            self.__penyimpanan_buku.tambah_buku_db(buku)
+            self.__penyimpanan_buku.tambah_buku_db(buku, id_petugas=id_aktif)
         else:
             self.__penyimpanan_buku.simpan_semua(self.__daftar_buku)
         return True
 
- def cari_buku(self, kode_buku):
+def cari_buku(self, kode_buku):
         return self.__daftar_buku.get(kode_buku.strip().upper())
 
  def perbarui_buku(self, kode_buku, judul, penulis, penerbit, tahun, stok):
