@@ -168,3 +168,22 @@ class AplikasiPerpustakaan:
         else:
             print("Gagal memperbarui data buku.")
 
+    def menu_hapus(self):
+        print("\n--- HAPUS DATA BUKU ---")
+        if not self.__tampilkan_daftar_jika_ada():
+            return
+
+        kode = input("Masukkan Kode Buku yang akan dihapus: ").strip()
+        buku = self.__manajer.cari_buku(kode)
+        if buku is None:
+            print(f"Buku dengan kode '{kode.upper()}' tidak ditemukan.")
+            return
+
+        print(
+            f"Buku ditemukan: [{buku.get_kode_buku()}] {buku.get_judul()} - {buku.get_penulis()}"
+        )
+        if input("Yakin ingin menghapus buku ini? (y/n): ").strip().lower() == "y":
+            if self.__manajer.hapus_buku(kode):
+                print("Data buku berhasil dihapus.")
+        else:
+            print("Penghapusan dibatalkan.")
