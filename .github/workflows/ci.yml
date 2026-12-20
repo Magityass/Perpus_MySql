@@ -50,10 +50,9 @@ jobs:
       - name: Create application user
         run: |
           mysql -h 127.0.0.1 -uroot -proot <<'SQL'
-          CREATE USER IF NOT EXISTS 'perpus_client'@'localhost' IDENTIFIED BY '1';
-          CREATE USER IF NOT EXISTS 'perpus_client'@'127.0.0.1' IDENTIFIED BY '1';
-          GRANT ALL PRIVILEGES ON db_perpustakaan.* TO 'perpus_client'@'localhost';
-          GRANT ALL PRIVILEGES ON db_perpustakaan.* TO 'perpus_client'@'127.0.0.1';
+          CREATE USER IF NOT EXISTS 'perpus_client'@'%' IDENTIFIED BY '1';
+          ALTER USER 'perpus_client'@'%' IDENTIFIED BY '1';
+          GRANT ALL PRIVILEGES ON db_perpustakaan.* TO 'perpus_client'@'%';
           FLUSH PRIVILEGES;
           SQL
 
