@@ -1,3 +1,4 @@
+class ManajerPerpustakaan:
     def __init__(self, penyimpanan_buku, penyimpanan_petugas=None):
         self.__penyimpanan_buku = penyimpanan_buku
         self.__penyimpanan_petugas = (
@@ -13,6 +14,7 @@
         if hasattr(self.__penyimpanan_petugas, "muat_semua"):
             return self.__penyimpanan_petugas.muat_semua()
         return {}
+
     def login(self, username, password):
         bersih = username.strip()
         petugas = self.__daftar_petugas.get(bersih)
@@ -28,6 +30,7 @@
             self.__petugas_aktif = petugas
             return petugas
         return None
+
     def get_petugas_aktif(self):
         return self.__petugas_aktif
 
@@ -42,6 +45,7 @@
         if hasattr(self.__petugas_aktif, "get_id_petugas"):
             return self.__petugas_aktif.get_id_petugas()
         return getattr(self.__petugas_aktif, "id_petugas", None)
+
     def tambah_buku(self, buku, id_petugas=None):
         kode = buku.get_kode_buku()
         if kode in self.__daftar_buku:
@@ -55,7 +59,7 @@
             self.__penyimpanan_buku.simpan_semua(self.__daftar_buku)
         return True
 
-def cari_buku(self, kode_buku):
+    def cari_buku(self, kode_buku):
         return self.__daftar_buku.get(kode_buku.strip().upper())
 
     def perbarui_buku(
@@ -74,6 +78,7 @@ def cari_buku(self, kode_buku):
         else:
             self.__penyimpanan_buku.simpan_semua(self.__daftar_buku)
         return True
+
     def hapus_buku(self, kode_buku, id_petugas=None):
         kode = kode_buku.strip().upper()
         if kode not in self.__daftar_buku:
