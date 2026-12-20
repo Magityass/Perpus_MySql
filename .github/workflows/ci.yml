@@ -1,0 +1,82 @@
+name: Perpustakaan CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-project:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install mysql-connector-python
+
+      - name: Check Python syntax
+        run: python -m compileall -q .
+
+      - name: Install MySQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y default-mysql-client
+
+      - name: Initialize database
+        run: |
+          mysql -h 127.0.0.1 -uroot -proot < database.sql
+
+      - name: Create application user
+        run: |
+          mysql -h 127.0.0.1 -uroot -proot <<'SQL'
+          CREATE USER IF NOT EXISTS 'perpus_client'@'localhost' IDENTIFIED BY '1';
+          CREATE USER IF NOT EXISTS 'perpus_client'@'127.0.0.1' IDENTIFIED BY '1';
+          GRANT ALL PRIVILEGES ON db_perpustakaan.* TO 'perpus_client'@'localhost';
+          GRANT ALL PRIVILEGES ON db_perpustakaan.* TO 'perpus_client'@'127.0.0.1';
+          FLUSH PRIVILEGES;
+          SQL
+
+      - name: Verify database tables and initial data
+        run: |
+          mysql -h 127.0.0.1 -uroot -proot db_perpustakaan -e "SHOW TABLES;"
+          mysql -h 127.0.0.1 -uroot -proot db_perpustakaan -e "SELECT * FROM buku;"
+          mysql -h 127.0.0.1 -uroot -proot db_perpustakaan -e "SELECT * FROM petugas;"
+
+          test "$(mysql -h 127.0.0.1 -uroot -proot -Nse 'SELECT COUNT(*) FROM db_perpustakaan.buku')" -ge 2
+          test "$(mysql -h 127.0.0.1 -uroot -proot -Nse 'SELECT COUNT(*) FROM db_perpustakaan.petugas')" -ge 1
+
+      - name: Test Python database connection
+        run: |
+          python - <<'PY'
+          from config import DB_CONFIG
+          from penyimpanan_mysql import PenyimpananMysql
+
+          db = PenyimpananMysql(DB_CONFIG)
+
+          print("Koneksi database berhasil!")
+          print("Jumlah buku:", len(db.muat_semua()))
+          print("Jumlah petugas:", len(db.muat_semua_petugas()))
+
+          db.tutup_koneksi()
+          PY
