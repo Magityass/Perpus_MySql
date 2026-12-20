@@ -114,27 +114,57 @@ class AplikasiPerpustakaan:
         else:
             print("Gagal menambahkan data buku.")
 
-    def menu_hapus(self):
-        print("\n--- HAPUS DATA BUKU ---")
+    def menu_tampilkan_semua(self):
+        print("\n--- DAFTAR KOLEKSI BUKU ---")
+        self.__tampilkan_daftar_jika_ada()
+
+    def menu_cari(self):
+        print("\n--- CARI DATA BUKU ---")
+        kode = input("Masukkan Kode Buku: ").strip()
+        buku = self.__manajer.cari_buku(kode)
+
+        if buku is None:
+            print(f"Buku dengan kode '{kode.upper()}' tidak ditemukan.")
+            return
+
+        garis = "-" * 49
+        print(garis)
+        print(f"| {'Kode Buku':<12} : {str(buku.get_kode_buku()):<30} |")
+        print(f"| {'Judul':<12} : {str(buku.get_judul()):<30} |")
+        print(f"| {'Penulis':<12} : {str(buku.get_penulis()):<30} |")
+        print(f"| {'Penerbit':<12} : {str(buku.get_penerbit()):<30} |")
+        print(f"| {'Tahun Terbit':<12} : {str(buku.get_tahun_terbit()):<30} |")
+        print(f"| {'Stok':<12} : {str(buku.get_stok()):<30} |")
+        print(garis)
+
+    def menu_perbarui(self):
+        print("\n--- PERBARUI DATA BUKU ---")
         if not self.__tampilkan_daftar_jika_ada():
             return
 
-        kode = input("Masukkan Kode Buku yang akan dihapus: ").strip()
+        kode = input("Masukkan Kode Buku yang akan diperbarui: ").strip()
         buku = self.__manajer.cari_buku(kode)
         if buku is None:
             print(f"Buku dengan kode '{kode.upper()}' tidak ditemukan.")
             return
 
         print(
-            f"Buku ditemukan: [{buku.get_kode_buku()}] {buku.get_judul()} - {buku.get_penulis()}"
+            f"Data saat ini -> Judul: {buku.get_judul()}, Penulis: {buku.get_penulis()}, "
+            f"Penerbit: {buku.get_penerbit()}, Tahun: {buku.get_tahun_terbit()}, Stok: {buku.get_stok()}"
         )
-        if input("Yakin ingin menghapus buku ini? (y/n): ").strip().lower() == "y":
-            if self.__manajer.hapus_buku(kode):
-                print("Data buku berhasil dihapus.")
+        judul = input("Judul Baru        : ").strip()
+        penulis = input("Penulis Baru      : ").strip()
+        penerbit = input("Penerbit Baru     : ").strip()
+
+        try:
+            tahun = int(input("Tahun Terbit Baru : ").strip())
+            stok = int(input("Stok Baru         : ").strip())
+        except ValueError:
+            print("Gagal! Tahun terbit dan stok harus berupa angka.")
+            return
+
+        if self.__manajer.perbarui_buku(kode, judul, penulis, penerbit, tahun, stok):
+            print("Data buku berhasil diperbarui.")
         else:
-            print("Penghapusan dibatalkan.")
-            
-    def menu_tampilkan_semua(self):
-        print("\n--- DAFTAR KOLEKSI BUKU ---")
-        self.__tampilkan_daftar_jika_ada()
+            print("Gagal memperbarui data buku.")
 
