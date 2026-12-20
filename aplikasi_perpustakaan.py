@@ -85,3 +85,56 @@ class AplikasiPerpustakaan:
             return False
         self.__cetak_tabel(daftar)
         return True
+        
+    def menu_tambah(self):
+        print("\n--- TAMBAH DATA BUKU ---")
+        kode = input("Kode Buku    : ").strip()
+        if not kode:
+            print("Kode buku tidak boleh kosong.")
+            return
+
+        if self.__manajer.cari_buku(kode) is not None:
+            print(f"Gagal! Buku dengan kode '{kode.upper()}' sudah terdaftar.")
+            return
+
+        judul = input("Judul Buku   : ").strip()
+        penulis = input("Penulis      : ").strip()
+        penerbit = input("Penerbit     : ").strip()
+
+        try:
+            tahun = int(input("Tahun Terbit : ").strip())
+            stok = int(input("Jumlah Stok  : ").strip())
+        except ValueError:
+            print("Gagal! Tahun terbit dan stok harus berupa angka.")
+            return
+
+        buku_baru = Buku(kode, judul, penulis, penerbit, tahun, stok)
+        if self.__manajer.tambah_buku(buku_baru):
+            print("Data buku berhasil ditambahkan dan disimpan.")
+        else:
+            print("Gagal menambahkan data buku.")
+
+    def menu_hapus(self):
+        print("\n--- HAPUS DATA BUKU ---")
+        if not self.__tampilkan_daftar_jika_ada():
+            return
+
+        kode = input("Masukkan Kode Buku yang akan dihapus: ").strip()
+        buku = self.__manajer.cari_buku(kode)
+        if buku is None:
+            print(f"Buku dengan kode '{kode.upper()}' tidak ditemukan.")
+            return
+
+        print(
+            f"Buku ditemukan: [{buku.get_kode_buku()}] {buku.get_judul()} - {buku.get_penulis()}"
+        )
+        if input("Yakin ingin menghapus buku ini? (y/n): ").strip().lower() == "y":
+            if self.__manajer.hapus_buku(kode):
+                print("Data buku berhasil dihapus.")
+        else:
+            print("Penghapusan dibatalkan.")
+            
+    def menu_tampilkan_semua(self):
+        print("\n--- DAFTAR KOLEKSI BUKU ---")
+        self.__tampilkan_daftar_jika_ada()
+
