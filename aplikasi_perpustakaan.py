@@ -31,3 +31,31 @@ class AplikasiPerpustakaan:
                 break
             else:
                 print("Pilihan tidak valid. Silakan pilih angka 1-6.")
+
+    def menu_login(self):
+        percobaan = 0
+        while percobaan < 3:
+            print("\n--- LOGIN PETUGAS ---")
+            username = input("Username : ").strip()
+            password = input("Password : ").strip()
+
+            petugas = self.__manajer.login(username, password)
+            if petugas is not None:
+                self.__petugas_aktif = petugas
+                print(f"Login berhasil! Selamat datang, {petugas.get_nama()}.")
+                return True
+
+            percobaan += 1
+            print(f"Username atau password salah. Sisa percobaan: {3 - percobaan}")
+
+        return False
+
+    def tampilkan_menu(self):
+        print(f"\n=== MENU UTAMA (Petugas: {self.__petugas_aktif.get_nama()}) ===")
+        print("1. Tambah Data Buku")
+        print("2. Tampilkan Semua Buku")
+        print("3. Cari Buku (berdasarkan Kode)")
+        print("4. Perbarui Data Buku")
+        print("5. Hapus Data Buku")
+        print("6. Keluar")
+
